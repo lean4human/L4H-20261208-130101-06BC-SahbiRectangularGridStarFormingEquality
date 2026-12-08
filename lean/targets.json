@@ -24,6 +24,30 @@
           "value": "此等式成立时，已知的解离数公式将给出任意矩形网格的上 2-星形成数。对于边长为 2r 和 2s 的网格，这将得到猜想 8.5 的三参数等式，公共值为 2rs。"
         }
       },
+      "review": {
+        "boundary_cases": "Width one is included. Zero dimensions are excluded by the hypotheses, and no parity restriction appears.",
+        "correspondence": {
+          "conclusion": "The dissociation number equals the upper 2-star-forming number.",
+          "correspondence": "Fin m × Fin n supplies the paths' product vertex set. Mathlib boxProd gives the Cartesian edges. Finset adjacency filters and center-leaf witnesses realize the two predicates, and Finset.sup over the qualifying sets gives their maximum sizes.",
+          "definitions": "Cartesian path product, induced maximum degree below two, two-leaf stars containing each outside vertex, inclusion minimality and finite maxima.",
+          "hypotheses": "The vertex counts m and n are independently positive integers.",
+          "reviewer": "site-review-buJlIfmkY9psR0eyBoQDPmIszg2wFbvmVlPuJAc_K9g",
+          "scope": "Conjecture 8.4 is the general grid proposition. Problem 9.5 asks for a direct geometric proof. Conjecture 8.5 specializes to even-by-even grids with the additional known value for upper domination and dissociation.",
+          "source_statement": "Rafik Sahbi, arXiv:2610.03785v2, Conjecture 8.4 and Problem 9.5, printed page 11, with grid notation in Section 8 and star formation in Section 2."
+        },
+        "dependencies": "ArXiv:2610.03785v2 Sections 2, 8 and 9, plus the fixed Mathlib path, product graph and Finset definitions. TrureTuring 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies independently checked comparison evidence.",
+        "domains": "All finite rectangular grid graphs with positive numbers of vertices on each constituent path.",
+        "evidence": {
+          "audit_sha256": "0f7eb5613ebeb026bc9f8cfbfbc943a925d11e5f10b3ab52761fea85e359405c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d01478632ab4fee5c6b992bc9d44cf4f18d8883214504bb5be535013a849b8f"
+        },
+        "nonvacuity": "The fixed Lean target elaborates with the published toolchain. The lower comparison instantiates at every grid, and the 29 replayed finite cases satisfy the equality.",
+        "preparer": "site-publication-f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
+        "reviewer": "site-review-buJlIfmkY9psR0eyBoQDPmIszg2wFbvmVlPuJAc_K9g",
+        "source_sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d",
+        "target_digest": "e16556970f2d3f5bf8b29599c28a22c10b0fff9d3d6eb4f1f9572dac5d795b29"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
         "sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e16556970f2d3f5bf8b29599c28a22c10b0fff9d3d6eb4f1f9572dac5d795b29"
     }
   }
