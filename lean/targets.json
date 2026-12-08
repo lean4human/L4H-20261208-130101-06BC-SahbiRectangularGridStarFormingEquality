@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130101-06BC-SahbiRectangularGridStarFormingEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all positive integers $m,n$, let $P_m$ and $P_n$ be the paths on $m$ and $n$ vertices, and put $G_{m,n}=P_m\\mathbin{\\square}P_n$. Then $\\beta_2(G_{m,n})=\\mathrm{SF}_2(G_{m,n})$. Problem 9.5 asks for a direct proof of this equality from the geometry of Cartesian products of paths.",
+          "title": "Sahbi’s Conjecture 8.4 on Dissociation and Star Formation in Rectangular Grids",
+          "value": "The equality would give the upper 2-star-forming number on every rectangular grid from the known dissociation formula. For grids of size 2r by 2s, it would give the three-parameter identity in Conjecture 8.5, with common value 2rs."
+        },
+        "zh": {
+          "statement": "对任意正整数 $m,n$，令 $P_m$ 和 $P_n$ 分别为有 $m$ 和 $n$ 个顶点的路径图，并令 $G_{m,n}=P_m\\mathbin{\\square}P_n$。则 $\\beta_2(G_{m,n})=\\mathrm{SF}_2(G_{m,n})$。问题 9.5 要求直接利用路径图笛卡尔积的几何结构证明此等式。",
+          "title": "Sahbi 猜想 8.4：矩形网格的解离数与上 2-星形成数",
+          "value": "此等式成立时，已知的解离数公式将给出任意矩形网格的上 2-星形成数。对于边长为 2r 和 2s 的网格，这将得到猜想 8.5 的三参数等式，公共值为 2rs。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "§8, Conjecture 8.4 (Grid equality), p. 11.",
+        "path": "README.md",
+        "prior_credit": "Sahbi states the grid conjecture in v2. Chellali and Favaron’s inequality β₂ ≤ SF₂ (Theorem 2.3) gives one direction. Theorem 8.2 uses Brešar, Jakovac, Katrenič, Semanišin and Taranenko’s exact grid 3-path vertex-cover values to give β₂. On an even-by-even grid Theorems 8.1 and 8.2 give Γ = β₂ = mn/2. Sahbi 在 v2 提出网格等式猜想。定理 2.3 所引 Chellali 与 Favaron 的不等式 β₂ ≤ SF₂ 给出一个方向。定理 8.2 由 Brešar、Jakovac、Katrenič、Semanišin 与 Taranenko 的网格三顶点路径覆盖精确值导出 β₂。当两条边长均为偶数时，定理 8.1 与 8.2 给出 Γ = β₂ = mn/2。",
+        "revision": "f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
+        "sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d"
+      },
+      "state": "preparing",
+      "target_digest": "e16556970f2d3f5bf8b29599c28a22c10b0fff9d3d6eb4f1f9572dac5d795b29"
+    }
+  }
 }
