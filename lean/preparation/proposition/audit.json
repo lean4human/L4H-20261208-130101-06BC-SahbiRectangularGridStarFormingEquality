@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either dimension may be one. Both odd and even dimensions are included.",
+      "clause": "positive-rectangular-grids",
+      "conclusion": "Every such graph is in the domain of the proposed equality.",
+      "definitions": "The vertex type Fin m × Fin n has m times n vertices. Mathlib pathGraph m and boxProd give the paths on m and n vertices and their Cartesian graph product.",
+      "dependencies": "Section 8 of arXiv:2610.03785v2 defines the grid. Mathlib supplies pathGraph and boxProd, and the frozen decidable adjacency checks the same two Cartesian alternatives.",
+      "hypotheses": "Each dimension is at least one. These are all the dimension hypotheses in Conjecture 8.4.",
+      "nonvacuity": "The hypotheses hold on 1 by 1, 2 by 3 and arbitrarily large rectangles.",
+      "quantifiers": "The two positive natural dimensions are independently universal.",
+      "scope_and_credit": "Rafik Sahbi states the universal dimension condition in Conjecture 8.4, printed page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is included. A single vertex is admissible on every positive-size grid.",
+      "clause": "dissociation",
+      "conclusion": "This maximum cardinality is the dissociation number beta_2.",
+      "definitions": "The selected neighbor count is the cardinality of the adjacency filter of the selected set. At k = 2, the count is less than two exactly when the induced degree is at most one.",
+      "dependencies": "Sahbi’s introduction and Section 2 define k-independence and the dissociation number. Mathlib provides Finset.powerset and Finset.sup.",
+      "hypotheses": "Fintype and decidable adjacency for these concrete graphs allow finite enumeration.",
+      "nonvacuity": "On the two-vertex path both vertices form a dissociation set, giving beta_2 = 2.",
+      "quantifiers": "The supremum ranges over every subset of the finite vertex type whose selected vertices pass the degree test.",
+      "scope_and_credit": "Section 8, Theorem 8.2 derives the known dissociation formula from the 3-path vertex-cover result of Brešar, Jakovac, Katrenič, Semanišin and Taranenko.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set satisfies the predicate vacuously. Graphs of maximum degree below two require the full vertex set.",
+      "clause": "star-formation",
+      "conclusion": "The frozen predicate is exactly 2-star formation as in Definition 2.1.",
+      "definitions": "The center is distinct from each leaf, the leaves are distinct by Finset, and all center-to-leaf edges are required. The star contains v and lies within S together with v.",
+      "dependencies": "Section 2, Definition 2.1 and Lemma 2.2, printed page 2. The finite stars are ordinary subgraph copies. On rectangular grids the leaves are also nonadjacent.",
+      "hypotheses": "The witnesses have exactly two leaves at k = 2. Sahbi’s Lemma 2.2 allows the outside vertex to be center or leaf.",
+      "nonvacuity": "On the three-vertex path a pair of endpoints covers the remaining center. An adjacent pair covers the remaining leaf.",
+      "quantifiers": "Every vertex v outside S is required to have a witness star with its own center and leaf set.",
+      "scope_and_credit": "Sahbi adopts the star-forming notion of Chellali and Favaron and explicitly proves the center-or-leaf description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a one-vertex graph only the full set is star-forming, and it is minimal.",
+      "clause": "upper-star-forming-number",
+      "conclusion": "The outer maximum selects the greatest size among the inclusion-minimal star-forming sets.",
+      "definitions": "Minimality requires star formation for S and failure of star formation for every T strictly contained in S.",
+      "dependencies": "Section 2, Definition 2.1. The finite search takes a supremum of natural cardinalities and therefore realizes the maximum.",
+      "hypotheses": "The domain is finite and the full set is star-forming, so inclusion-minimal star-forming sets exist.",
+      "nonvacuity": "On the three-vertex path every pair is minimal star-forming and gives SF_2 = 2.",
+      "quantifiers": "All qualifying S are considered and the predicate tests every strict subset T of each S.",
+      "scope_and_credit": "This is the upper parameter of Chellali and Favaron as used in Sahbi’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same equality is asked on paths of width one, on mixed-parity rectangles and on even-by-even rectangles.",
+      "clause": "equality-of-invariants",
+      "conclusion": "The equality is the full assertion of Conjecture 8.4. Problem 9.5 asks for a direct geometric proof of it, which the bilingual statement records.",
+      "definitions": "The left side is the maximum dissociation size and the right side is the maximum inclusion-minimal star-forming size.",
+      "dependencies": "Original Conjecture 8.4 and Problem 9.5, printed page 11. Theorem 2.3 gives the known inequality, and Corollary 8.3 gives the even-grid context.",
+      "hypotheses": "The two positive dimension hypotheses are inherited from the outer quantifiers. The frozen proposition has no extra structural or parity conditions.",
+      "nonvacuity": "For 1 by 2 the two parameters equal 2. The fixed Lean comparison supplies beta_2 ≤ SF_2 on all grids.",
+      "quantifiers": "The equality uses both parameters at k = 2 for the same grid at each pair of dimensions.",
+      "scope_and_credit": "Rafik Sahbi posed this equality on 6 October 2026 in v2. Conjecture 8.5 extracts the even-by-even restriction with the known common value for upper domination and dissociation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d01478632ab4fee5c6b992bc9d44cf4f18d8883214504bb5be535013a849b8f",
+  "repository": "lean4human/L4H-20261208-130101-06BC-SahbiRectangularGridStarFormingEquality",
+  "reviewer_operation": "site-review-buJlIfmkY9psR0eyBoQDPmIszg2wFbvmVlPuJAc_K9g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 8 defines the Cartesian product of the paths, and Conjecture 8.4 quantifies over all positive dimensions at k = 2. Definition 2.1 fixes inclusion-minimal 2-star formation, Lemma 2.2 permits either role for the outside vertex and Section 2 fixes the dissociation convention. The frozen definitions preserve all of these and take both maxima over the complete finite powerset. The bilingual statement records Problem 9.5’s direct geometric proof request for the same equality. The v1 conditional result concerns the different sub-quorum coloring parameter. The v2 origin and classification describe the exact historical question. Later withdrawal notices contain no grid witness or argument, and the pinned comparison establishes the lower inequality.",
+  "source_digest": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d",
+  "target_id": "proposition"
+}

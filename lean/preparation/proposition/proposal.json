@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all positive integers $m,n$, let $P_m$ and $P_n$ be the paths on $m$ and $n$ vertices, and put $G_{m,n}=P_m\\mathbin{\\square}P_n$.",
+      "id": "positive-rectangular-grids",
+      "lean_fragment": "∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $I$ is a dissociation set if every vertex of $G[I]$ has degree at most one. The largest size of a dissociation set is $\\beta_2(G)$.",
+      "id": "dissociation",
+      "lean_fragment": "(Finset.univ.powerset.filter (SahbiGrid.IsKIndependent G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is 2-star-forming if, for each $v\\in V(G)\\setminus S$, the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,2}$ containing $v$. The vertex $v$ may be the centre or a leaf.",
+      "id": "star-formation",
+      "lean_fragment": "∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper 2-star-forming number $\\mathrm{SF}_2(G)$ is the largest size of a 2-star-forming set minimal under inclusion.",
+      "id": "upper-star-forming-number",
+      "lean_fragment": "exact (Finset.univ.powerset.filter (SahbiGrid.IsMinimalStarForming G k)).sup\n    Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\beta_2(G_{m,n})=\\mathrm{SF}_2(G_{m,n})$.",
+      "id": "equality-of-invariants",
+      "lean_fragment": "SahbiGrid.beta (SahbiGrid.grid m n) 2 = SahbiGrid.SF (SahbiGrid.grid m n) 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the equality of the two finite maxima on every Cartesian product of positive-order paths. Problem 9.5 asks for a direct geometric proof of the same equality. The even-by-even restriction would yield the remaining equality in Conjecture 8.5.",
+      "credit": "Rafik Sahbi poses the exact grid equality in arXiv:2610.03785v2, 6 October 2026, Conjecture 8.4 and Problem 9.5, p. 11. The general inequality is due to Chellali and Favaron. Sahbi’s exact dissociation formula uses the 3-path-cover result of Brešar, Jakovac, Katrenič, Semanišin and Taranenko. Later arXiv withdrawal notices report disproofs without identifying a grid counterexample or giving its details.",
+      "motivation": "Chellali and Favaron’s inequality bounds the dissociation number by the upper 2-star-forming number. Sahbi asks whether these numbers coincide on every rectangular grid, where the dissociation number is known explicitly.",
+      "statement": "For all positive integers $m,n$, let $P_m$ and $P_n$ be the paths on $m$ and $n$ vertices, and put $G_{m,n}=P_m\\mathbin{\\square}P_n$. Then $\\beta_2(G_{m,n})=\\mathrm{SF}_2(G_{m,n})$. Problem 9.5 asks for a direct proof of this equality from the geometry of Cartesian products of paths.",
+      "title": "Sahbi’s Conjecture 8.4 on Dissociation and Star Formation in Rectangular Grids"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化所有正边长路径图笛卡尔积上的这两个有限极值的等式。问题 9.5 要求直接利用网格的几何结构证明同一等式。偶乘偶情形将补齐猜想 8.5 的最后一个等号。",
+      "credit": "Rafik Sahbi 于 2026 年 10 月 6 日在 arXiv:2610.03785v2 第 11 页的猜想 8.4 和问题 9.5 提出此题。一般不等式归功于 Chellali 与 Favaron。原文的解离数公式引用 Brešar、Jakovac、Katrenič、Semanišin 与 Taranenko 的三顶点路径覆盖结果。后续 arXiv 撤回说明提到猜想被否证，未给出矩形网格反例及其细节。",
+      "motivation": "Chellali 与 Favaron 证明解离数不超过上 2-星形成数。矩形网格的解离数已有精确公式，Sahbi 询问这两个数是否在每个矩形网格上相等。",
+      "statement": "对任意正整数 $m,n$，令 $P_m$ 和 $P_n$ 分别为有 $m$ 和 $n$ 个顶点的路径图，并令 $G_{m,n}=P_m\\mathbin{\\square}P_n$。则 $\\beta_2(G_{m,n})=\\mathrm{SF}_2(G_{m,n})$。问题 9.5 要求直接利用路径图笛卡尔积的几何结构证明此等式。",
+      "title": "Sahbi 猜想 8.4：矩形网格的解离数与上 2-星形成数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130101-06BC-SahbiRectangularGridStarFormingEquality",
+  "review_scope": {
+    "boundary_cases": "Width one is included. Zero dimensions are excluded by the hypotheses, and no parity restriction appears.",
+    "correspondence": {
+      "conclusion": "The dissociation number equals the upper 2-star-forming number.",
+      "correspondence": "Fin m × Fin n supplies the paths' product vertex set. Mathlib boxProd gives the Cartesian edges. Finset adjacency filters and center-leaf witnesses realize the two predicates, and Finset.sup over the qualifying sets gives their maximum sizes.",
+      "definitions": "Cartesian path product, induced maximum degree below two, two-leaf stars containing each outside vertex, inclusion minimality and finite maxima.",
+      "hypotheses": "The vertex counts m and n are independently positive integers.",
+      "reviewer": "site-review-buJlIfmkY9psR0eyBoQDPmIszg2wFbvmVlPuJAc_K9g",
+      "scope": "Conjecture 8.4 is the general grid proposition. Problem 9.5 asks for a direct geometric proof. Conjecture 8.5 specializes to even-by-even grids with the additional known value for upper domination and dissociation.",
+      "source_statement": "Rafik Sahbi, arXiv:2610.03785v2, Conjecture 8.4 and Problem 9.5, printed page 11, with grid notation in Section 8 and star formation in Section 2."
+    },
+    "dependencies": "ArXiv:2610.03785v2 Sections 2, 8 and 9, plus the fixed Mathlib path, product graph and Finset definitions. TrureTuring 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies independently checked comparison evidence.",
+    "domains": "All finite rectangular grid graphs with positive numbers of vertices on each constituent path.",
+    "nonvacuity": "The fixed Lean target elaborates with the published toolchain. The lower comparison instantiates at every grid, and the 29 replayed finite cases satisfy the equality.",
+    "preparer": "site-publication-f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
+    "reviewer": "site-review-buJlIfmkY9psR0eyBoQDPmIszg2wFbvmVlPuJAc_K9g",
+    "source_sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d",
+    "target_digest": "e16556970f2d3f5bf8b29599c28a22c10b0fff9d3d6eb4f1f9572dac5d795b29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "§8, Conjecture 8.4 (Grid equality), p. 11.",
+    "path": "README.md",
+    "prior_credit": "Sahbi states the grid conjecture in v2. Chellali and Favaron’s inequality β₂ ≤ SF₂ (Theorem 2.3) gives one direction. Theorem 8.2 uses Brešar, Jakovac, Katrenič, Semanišin and Taranenko’s exact grid 3-path vertex-cover values to give β₂. On an even-by-even grid Theorems 8.1 and 8.2 give Γ = β₂ = mn/2. Sahbi 在 v2 提出网格等式猜想。定理 2.3 所引 Chellali 与 Favaron 的不等式 β₂ ≤ SF₂ 给出一个方向。定理 8.2 由 Brešar、Jakovac、Katrenič、Semanišin 与 Taranenko 的网格三顶点路径覆盖精确值导出 β₂。当两条边长均为偶数时，定理 8.1 与 8.2 给出 Γ = β₂ = mn/2。",
+    "revision": "f0299b5ffec8ff40c01ae3703d726e6afdc491e8",
+    "sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d"
+  },
+  "source_digest": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d",
+  "sources": {
+    "README.md": {
+      "sha256": "14d58e536a2651a4b75212a9b316271c47fb7d86a1822bfc77a33d33d97e420d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.Prod\n\n/-- The Cartesian product of the paths on m and n vertices. -/\ndef SahbiGrid.grid (m n : ℕ) : SimpleGraph (Fin m × Fin n) :=\n  (SimpleGraph.pathGraph m).boxProd (SimpleGraph.pathGraph n)\n\ninstance SahbiGrid.decAdj (m n : ℕ) : DecidableRel (SahbiGrid.grid m n).Adj :=\n  fun u v => decidable_of_iff\n    (((u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val) ∧ u.2 = v.2) ∨\n     ((u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val) ∧ u.1 = v.1))\n    (by simp only [SahbiGrid.grid, SimpleGraph.boxProd_adj, SimpleGraph.pathGraph_adj])\n\n/- The following definitions follow TrureTuring's StarForming.Foundations.Invariants\n   at 6a8f937d37846efcc7c664305f7b5038f5239c57. -/\n\n/-- Every selected vertex has fewer than k selected neighbours. -/\ndef SahbiGrid.IsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (I : Finset V) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < k\n\ninstance SahbiGrid.decIsKIndependent {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (I : Finset V) :\n    Decidable (SahbiGrid.IsKIndependent G k I) :=\n  inferInstanceAs (Decidable (∀ v ∈ I, (I.filter (G.Adj v)).card < k))\n\n/-- Maximum cardinality of a k-independent set. -/\ndef SahbiGrid.beta {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) : ℕ :=\n  (Finset.univ.powerset.filter (SahbiGrid.IsKIndependent G k)).sup Finset.card\n\n/-- Each outside vertex lies in a k-leaf star in the graph induced by\nthe selection and that vertex. The star may have edges between its leaves in G. -/\ndef SahbiGrid.IsStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : V) (L : Finset V), L.card = k ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- Inclusion-minimality among k-star-forming sets. -/\ndef SahbiGrid.IsMinimalStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) (S : Finset V) : Prop :=\n  SahbiGrid.IsStarForming G k S ∧\n    ∀ T : Finset V, T ⊂ S → ¬ SahbiGrid.IsStarForming G k T\n\n/-- Maximum cardinality of an inclusion-minimal k-star-forming set. -/\nnoncomputable def SahbiGrid.SF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiGrid.IsMinimalStarForming G k)).sup\n    Finset.card\n\n/-- Sahbi, arXiv:2610.03785v2, Conjecture 8.4 and the equality in Problem 9.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →\n    SahbiGrid.beta (SahbiGrid.grid m n) 2 = SahbiGrid.SF (SahbiGrid.grid m n) 2\n",
+    "state": "preparing",
+    "target_digest": "e16556970f2d3f5bf8b29599c28a22c10b0fff9d3d6eb4f1f9572dac5d795b29"
+  },
+  "target_id": "proposition"
+}
